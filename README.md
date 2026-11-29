@@ -116,7 +116,7 @@ timing:
 
 ## 来源与致谢
 
-`strategies/joinquant/` 中的脚本克隆自聚宽社区（[板块热度评分股票筛选策略](https://www.joinquant.com/post/53457) by koeigmx，[多策略7.1](https://www.joinquant.com/post/52465) by O_iX）与你自己的 `TEST1.py`。公开发布前请确认这些原作的授权/转载许可，必要时移除 `strategies/joinquant/` 目录。
+`strategies/joinquant/` 中的脚本克隆自聚宽社区（[板块热度评分股票筛选策略](https://www.joinquant.com/post/53457) by koeigmx，[多策略7.1](https://www.joinquant.com/post/52465) by O_iX）与你自己的 `TEST1.py`。
 
 ## License
 
