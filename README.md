@@ -110,7 +110,7 @@ timing:
 ## 文档
 
 - [docs/architecture.md](docs/architecture.md) 设计与数据流
-- [docs/strategy.md](docs/strategy.md) 策略规则、70 分体系、**与聚宽原版的差异**
+- [docs/strategy.md](docs/strategy.md) 策略规则、70 分体系
 - [docs/data.md](docs/data.md) 数据格式与局限
 - [docs/live-trading.md](docs/live-trading.md) 纸面交易与实盘对接
 
