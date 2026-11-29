@@ -114,10 +114,5 @@ timing:
 - [docs/data.md](docs/data.md) 数据格式与局限
 - [docs/live-trading.md](docs/live-trading.md) 纸面交易与实盘对接
 
-## 来源与致谢
 
-`strategies/joinquant/` 中的脚本克隆自聚宽社区（[板块热度评分股票筛选策略](https://www.joinquant.com/post/53457) by koeigmx，[多策略7.1](https://www.joinquant.com/post/52465) by O_iX）与你自己的 `TEST1.py`。
 
-## License
-
-MIT
