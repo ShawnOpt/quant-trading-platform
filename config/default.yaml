@@ -1,0 +1,53 @@
+# qtp 默认配置。所有字段都有默认值，只需覆盖想改的部分。
+
+data:
+  provider: synthetic          # synthetic（合成数据，仅用于演示/测试）| csv（真实数据，见 docs/data.md）
+  csv_dir: data/csv
+  synthetic:
+    n_stocks: 150
+    n_days: 700
+    seed: 42
+    start: "2023-01-03"
+
+backtest:
+  start: null                  # 例 "2024-01-02"；null 表示从数据起点
+  end: null
+  initial_cash: 100000
+  commission: 0.0003           # 双边佣金
+  min_commission: 5            # 单笔最低佣金（元）
+  stamp_tax: 0.001             # 卖出印花税
+  slippage: 0.001              # 单边比例滑点
+  benchmark: "000300.XSHG"
+
+strategy:
+  name: brick                  # 砖型图买点 + 九大红线 + 70分打分
+  params:
+    max_positions: 2           # 每个交易日最多新开几只
+    max_holdings: 0            # 总持仓上限，0=不限（与 TEST1 原版一致）
+    max_cash_per_stock: 50000
+    min_cash_per_stock: 20000
+    cash_buffer: 0.99
+    max_open_gap: 0.03         # 开盘跳空超过 ±3% 不买
+    turnover_cap_10d: 0.70     # 近10日换手上限
+    brick_ratio_min: 0.66      # 今日红砖 / 昨日绿砖 的最小比例
+    select_lookback: 120
+    exit_lookback: 100
+
+timing:
+  market_pct:                  # 来自 TEST1：大盘日涨跌幅熔断/重启
+    enabled: true
+    index: "000985.XSHG"
+    panic: -0.023              # 当日涨跌幅 <= 此值：清仓并停止选股
+    restart: 0.04              # 当日 >= 此值，或连续两日合计 >= 此值：重启
+  sector_breadth:              # 来自 板块择时.py：行业广度（站上20日线占比最高的行业是防御板块则避险）
+    enabled: false
+    defensive: ["银行", "煤炭", "采掘", "钢铁"]
+    action: block              # block：暂停买入 | liquidate：同时清仓
+  sector_heat:                 # 来自 板块择时.py：剔除热度最高/最低的行业内个股
+    enabled: false
+    lookback: 20
+    top_n: 3
+    bottom_n: 3
+
+output:
+  dir: output

@@ -1,0 +1,6 @@
+numpy>=1.24
+pandas>=2.0
+pyyaml>=6.0
+matplotlib>=3.7   # 可选：生成净值曲线图
+# akshare>=1.12   # 可选：下载A股真实数据（qtp download）
+# pytest>=7.0     # 开发：运行测试

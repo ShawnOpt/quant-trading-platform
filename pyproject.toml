@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qtp"
+version = "0.1.0"
+description = "A股量化自动交易平台：择时 + 选股 + 风控 + 回测 + 纸面交易"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+data = ["akshare>=1.12"]
+dev = ["pytest>=7.0", "matplotlib>=3.7"]
+
+[project.scripts]
+qtp = "qtp.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["qtp*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
